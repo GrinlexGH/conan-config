@@ -16,3 +16,4 @@ compiler.cstd=17
 tools.cmake.cmaketoolchain:generator=Visual Studio 18 2026
 tools.cmake.cmaketoolchain:extra_variables={ "CMAKE_POLICY_DEFAULT_CMP0141": "NEW", "MSVC_DEBUG_INFORMATION_FORMAT": "Embedded" }
 &:tools.env.virtualenv:powershell=pwsh
+&:tools.cmake.cmaketoolchain:extra_variables*={ "CMAKE_EXPORT_COMPILE_COMMANDS": "ON", "CMAKE_COLOR_DIAGNOSTICS": "ON" }

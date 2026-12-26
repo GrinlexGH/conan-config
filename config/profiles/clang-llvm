@@ -18,6 +18,7 @@ compiler.cstd=17
 tools.build:compiler_executables={ "c": "{{ bin_dir }}/clang.exe", "cpp": "{{ bin_dir }}/clang++.exe" }
 tools.cmake.cmaketoolchain:generator=Ninja
 &:tools.env.virtualenv:powershell=pwsh
+&:tools.cmake.cmaketoolchain:extra_variables={"CMAKE_EXPORT_COMPILE_COMMANDS": "ON", "CMAKE_COLOR_DIAGNOSTICS": "ON"}
 
 [buildenv]
 PATH=+(path){{ llvm_root ~ "/bin" }}
