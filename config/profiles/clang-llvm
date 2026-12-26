@@ -1,24 +1,27 @@
+# clang-llvm
 {% set llvm_root = os.getenv("SKYLABS_CONAN_LLVM_ROOT", "C:/Program Files/LLVM") | replace("\\", "/") %}
+{% set bin_dir = llvm_root ~ "/bin" %}
+{% set compiler, version, _ = detect_api.detect_clang_compiler(bin_dir ~ "/clang++.exe") %}
+{% set runtime, runtime_version = detect_api.default_msvc_runtime(compiler) %}
 
 [settings]
 os=Windows
-arch=x86_64
+arch={{ detect_api.detect_arch() }}
 
 build_type=Release
-compiler=clang
-compiler.version=23
-compiler.runtime=dynamic
+compiler={{ compiler }}
+compiler.version={{ detect_api.default_compiler_version(compiler, version) }}
+compiler.runtime={{ runtime }}
 compiler.runtime_type=Release
-compiler.runtime_version=v145
+compiler.runtime_version={{ runtime_version }}
 compiler.cppstd=23
 compiler.cstd=17
 
 [conf]
-{% set bin_dir = llvm_root ~ "/bin" %}
 tools.build:compiler_executables={ "c": "{{ bin_dir }}/clang.exe", "cpp": "{{ bin_dir }}/clang++.exe" }
 tools.cmake.cmaketoolchain:generator=Ninja
 &:tools.env.virtualenv:powershell=pwsh
-&:tools.cmake.cmaketoolchain:extra_variables={"CMAKE_EXPORT_COMPILE_COMMANDS": "ON", "CMAKE_COLOR_DIAGNOSTICS": "ON"}
+&:tools.cmake.cmaketoolchain:extra_variables={ "CMAKE_EXPORT_COMPILE_COMMANDS": "ON", "CMAKE_COLOR_DIAGNOSTICS": "ON" }
 
 [buildenv]
-PATH=+(path){{ llvm_root ~ "/bin" }}
+PATH=+(path){{ bin_dir }}

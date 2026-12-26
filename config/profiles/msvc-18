@@ -1,17 +1,25 @@
 # msvc-18
+{% set compiler, version, _ = detect_api.detect_msvc_compiler() %}
+{% set ide = detect_api.default_msvc_ide_version(version) | string %}
+{% set vs_generators = {
+    "18": "Visual Studio 18 2026",
+    "17": "Visual Studio 17 2022",
+    "16": "Visual Studio 16 2019",
+} %}
+
 [settings]
 os=Windows
-arch=x86_64
+arch={{ detect_api.detect_arch() }}
 
 build_type=Release
-compiler=msvc
-compiler.version=195
+compiler={{ compiler }}
+compiler.version={{ version }}
 compiler.runtime=dynamic
 compiler.runtime_type=Release
 compiler.cppstd=23
 compiler.cstd=17
 
 [conf]
-tools.cmake.cmaketoolchain:generator=Visual Studio 18 2026
+tools.cmake.cmaketoolchain:generator={{ vs_generators[ide] }}
 tools.cmake.cmaketoolchain:extra_variables={ "CMAKE_POLICY_DEFAULT_CMP0141": "NEW", "MSVC_DEBUG_INFORMATION_FORMAT": "Embedded" }
 &:tools.env.virtualenv:powershell=pwsh
